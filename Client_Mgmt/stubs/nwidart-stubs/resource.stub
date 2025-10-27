@@ -1,0 +1,16 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use Modules\Core\Transformers\BaseResource;
+
+class $CLASS$ extends BaseResource
+{
+    /**
+     * Transform the resource into an array.
+     */
+    public function toArray($request): array
+    {
+        return $this->convert($request, []);
+    }
+}

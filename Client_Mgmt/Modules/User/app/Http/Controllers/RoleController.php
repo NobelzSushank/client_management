@@ -1,0 +1,145 @@
+<?php
+
+namespace Modules\User\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Modules\Core\Http\Controllers\BaseController;
+use Modules\User\Http\Requests\RoleRequest;
+use Modules\User\Services\RoleService;
+use Modules\User\Transformers\RoleResource;
+
+class RoleController extends BaseController
+{
+    public function __construct(
+        protected RoleService $userService,
+        protected RoleResource $userResource
+    ) {
+        $this->modelName = "Role";
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function index(Request $request): JsonResponse
+    {
+        try {
+            $filterable = $request->query();
+            $data = $this->userService->getAllRole($filterable);
+        } catch (\Exception $exception) {
+            return $this->handleException($exception);
+        }
+
+        return $this->successResponse(
+            message: $this->lang('fetch-success'),
+            payload: $this->userResource->collection($data),
+        );
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param RoleRequest $request
+     * @return JsonResponse
+     */
+    public function store(RoleRequest $request): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+            $this->userService->storeRole($data);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('create-success'),
+            responseCode: Response::HTTP_CREATED
+        );
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function show(string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $this->userService->getRoleById($id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('fetch-success'),
+            payload: $this->userResource->make($data),
+        );
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param RoleRequest $request
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function update(RoleRequest $request, string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+            $this->userService->updateRole($data, $id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('update-success'),
+            responseCode: Response::HTTP_OK
+        );
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function destroy(string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $this->userService->deleteRole($id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('permanent-delete-success')
+        );
+    }
+}

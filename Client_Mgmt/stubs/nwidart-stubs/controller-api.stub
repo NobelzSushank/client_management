@@ -1,0 +1,145 @@
+<?php
+
+namespace $MODULE_NAMESPACE$\$NAMESPACE$\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Modules\Core\Http\Controllers\BaseController;
+use $MODULE_NAMESPACE$\$NAMESPACE$\Http\Requests\$CLASS$Request;
+use $MODULE_NAMESPACE$\$NAMESPACE$\Services\$CLASS$Service;
+use $MODULE_NAMESPACE$\$NAMESPACE$\Transformers\$CLASS$Resource;
+
+class $CLASS$ extends BaseController
+{
+    public function __construct(
+        protected $CLASS$Service $$LOWER_NAME$Service,
+        protected $CLASS$Resource $$LOWER_NAME$Resource
+    ) {
+        $this->modelName = "$CLASS$";
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function index(Request $request): JsonResponse
+    {
+        try {
+            $filterable = $request->query();
+            $data = $this->$LOWER_NAME$Service->getAll$CLASS$($filterable);
+        } catch (\Exception $exception) {
+            return $this->handleException($exception);
+        }
+
+        return $this->successResponse(
+            message: $this->lang('fetch-success'),
+            payload: $this->$LOWER_NAME$Resource->collection($data),
+        );
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param $CLASS$Request $request
+     * @return JsonResponse
+     */
+    public function store($CLASS$Request $request): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+            $this->$LOWER_NAME$Service->store$CLASS$($data);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('create-success'),
+            responseCode: Response::HTTP_CREATED
+        );
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function show(string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $this->$LOWER_NAME$Service->get$CLASS$ById($id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('fetch-success'),
+            payload: $this->$LOWER_NAME$Resource->make($data),
+        );
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param $CLASS$Request $request
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function update($CLASS$Request $request, string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = $request->validated();
+            $this->$LOWER_NAME$Service->update$CLASS$($data, $id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('update-success'),
+            responseCode: Response::HTTP_OK
+        );
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param string $id
+     * @return JsonResponse
+     */
+    public function destroy(string $id): JsonResponse
+    {
+        DB::beginTransaction();
+
+        try {
+            $this->$LOWER_NAME$Service->delete$CLASS$($id);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            return $this->handleException($exception);
+        }
+
+        DB::commit();
+
+        return $this->successResponse(
+            message: $this->lang('permanent-delete-success')
+        );
+    }
+}

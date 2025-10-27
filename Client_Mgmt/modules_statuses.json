@@ -1,0 +1,7 @@
+{
+    "Core": true,
+    "User": true,
+    "Contact": true,
+    "Clients": true,
+    "Leads": true
+}

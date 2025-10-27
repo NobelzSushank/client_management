@@ -1,0 +1,68 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/client_mgmt_dashboard/node_modules
+/client_mgmt_dashboard/.pnp
+/client_mgmt_dashboard/.pnp.*
+/client_mgmt_dashboard/.yarn/*
+/client_mgmt_dashboard/!.yarn/patches
+/client_mgmt_dashboard/!.yarn/plugins
+/client_mgmt_dashboard/!.yarn/releases
+/client_mgmt_dashboard/!.yarn/versions
+
+# testing
+/client_mgmt_dashboard/coverage
+
+# next.js
+/client_mgmt_dashboard/.next/
+/out/
+
+# production
+/client_mgmt_dashboard/build
+
+# misc
+/client_mgmt_dashboard/.DS_Store
+/client_mgmt_dashboard/*.pem
+
+# debug
+/client_mgmt_dashboard/npm-debug.log*
+/client_mgmt_dashboard/yarn-debug.log*
+/client_mgmt_dashboard/yarn-error.log*
+/client_mgmt_dashboard/.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+/client_mgmt_dashboard/.env*
+
+# vercel
+/client_mgmt_dashboard/.vercel
+
+# typescript
+/client_mgmt_dashboard/*.tsbuildinfo
+/client_mgmt_dashboard/next-env.d.ts
+
+
+*.log
+/Client_Mgmt/.DS_Store
+/Client_Mgmt/.env
+/Client_Mgmt/.env.backup
+/Client_Mgmt/.env.production
+/Client_Mgmt/.phpactor.json
+/Client_Mgmt/.phpunit.result.cache
+/Client_Mgmt/.fleet
+/Client_Mgmt/.idea
+/Client_Mgmt/.nova
+/Client_Mgmt/.phpunit.cache
+/Client_Mgmt/.vscode
+/Client_Mgmt/.zed
+/Client_Mgmt/auth.json
+/Client_Mgmt/node_modules
+/Client_Mgmt/public/build
+/Client_Mgmt/public/hot
+/Client_Mgmt/public/storage
+/Client_Mgmt/storage/*.key
+/Client_Mgmt/storage/pail
+/Client_Mgmt/vendor
+/Client_Mgmt/Homestead.json
+/Client_Mgmt/Homestead.yaml
+/Client_Mgmt/Thumbs.db
+

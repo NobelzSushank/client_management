@@ -1,0 +1,64 @@
+<?php
+
+namespace Modules\{{moduleName}}\Services{{namespaceSuffix}};
+
+use Modules\Core\Services\BaseService;
+use Modules\{{moduleName}}\Repositories\Interfaces\{{classBase}}RepositoryInterface;
+
+class {{serviceName}} extends BaseService
+{
+    public function __construct(
+        protected {{classBase}}RepositoryInterface ${{repositoryVariable}}
+    ) {
+        $this->modelName = "{{classBase}}";
+        $this->transModulePath = "{{transModulePath}}";
+    }
+
+    /**
+     * List all {{classBase}}
+     */
+    public function getAll{{classBase}}(array $filterable, array $relationships = []): object
+    {
+        return $this->{{repositoryVariable}}->fetchAll(
+            filterable: $filterable,
+            with: $relationships
+        );
+    }
+
+    /**
+     * Store {{classBase}}
+     */
+    public function store{{classBase}}(array $data): void
+    {
+        $this->{{repositoryVariable}}->store($data);
+    }
+
+    /**
+     * Fetch {{classBase}} by id
+     */
+    public function get{{classBase}}ById(string $id): object
+    {
+        return $this->{{repositoryVariable}}->fetch(
+            id: $id,
+        );
+    }
+
+    /**
+     * Update {{classBase}}
+     */
+    public function update{{classBase}}(array $data, string $id): void
+    {
+        $this->{{repositoryVariable}}->update(
+            data: $data,
+            id: $id
+        );
+    }
+
+    /**
+     * Delete {{classBase}}
+     */
+    public function delete{{classBase}}(string $id): mixed
+    {
+        return $this->{{repositoryVariable}}->delete(id: $id);
+    }
+}
